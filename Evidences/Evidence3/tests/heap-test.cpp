@@ -2,8 +2,8 @@
 #include <string>
 #include <vector>
 using namespace std;
-#include "Heap.h"
-#include "HeapSort.h"
+#include "../include/Heap.h"
+#include "../include/HeapSort.h"
 
 int pruebasOk = 0;
 int pruebasTotal = 0;

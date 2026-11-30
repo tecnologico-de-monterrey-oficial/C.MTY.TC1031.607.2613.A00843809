@@ -3,7 +3,7 @@
 #include <vector>
 using namespace std;
 
-#include "BST.h"
+#include "../include/BST.h"
 
 int pruebasOk = 0;
 int pruebasTotal = 0;
