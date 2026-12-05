@@ -4,13 +4,13 @@ using namespace std;
 
 // Como GraphM es dirigido, para un grafo no dirigido
 // agregamos la arista en ambos sentidos
-void addUndirectedEdge(GraphM &graph, string a, string b, int weight) {
+void addUndirectedEdge(GraphM<string> &graph, string a, string b, int weight) {
     graph.addEdge(a, b, weight);
     graph.addEdge(b, a, weight);
 }
 
 int main() {
-    GraphM graph;
+    GraphM<string> graph;
 
     // Vertices
     graph.addVertex("Aeropuerto");
@@ -37,7 +37,36 @@ int main() {
     addUndirectedEdge(graph, "Cumbres", "San Pedro", 25);
     addUndirectedEdge(graph, "Tec", "Fundidora", 15);
 
+    cout << " Matriz de adyacencia " << endl;
     graph.print();
+
+    cout << endl << " Recorridos desde Aeropuerto " << endl;
+    graph.BFS("Aeropuerto");
+    graph.DFS("Aeropuerto");
+
+    cout << endl << " Dijkstra desde Aeropuerto " << endl;
+    graph.dijkstra("Aeropuerto");
+
+    cout << endl << " removeEdge: quito Centro <-> Fundidora (los dos sentidos) " << endl;
+    graph.removeEdge("Centro", "Fundidora");
+    graph.removeEdge("Fundidora", "Centro");
+    graph.dijkstra("Aeropuerto");
+
+    cout << endl << " removeVertex: quito Tec" << endl;
+    graph.removeVertex("Tec");
+    graph.print();
+
+    cout << endl << " Errores controlados " << endl;
+    try {
+        graph.addEdge("Valle", "Narnia", 5);
+    } catch (const exception &e) {
+        cout << "Error: " << e.what() << endl;
+    }
+    try {
+        graph.BFS("Tec"); // ya no existe
+    } catch (const exception &e) {
+        cout << "Error: " << e.what() << endl;
+    }
 
     return 0;
 }
